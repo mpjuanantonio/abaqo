@@ -69,3 +69,20 @@ jobs:
             web/test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # The rulesets in .github/rulesets require a check named `calidad`. Change both or neither.
+  # It runs even if a job fails: a skipped check would count as passed.
+  calidad:
+    if: always()
+    needs: [checks, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
