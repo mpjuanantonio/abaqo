@@ -71,5 +71,8 @@ Workflow per task:
    this conversation.
 3. Run `npm run lint && npm run typecheck && npm run test` before asking `reviewer`.
 4. Address review findings, then commit with Conventional Commits and open a PR that links the issue.
+5. Nobody pushes to `main`. A PR merges only with the `calidad` (lint, types, tests, e2e) and
+   `secretos` (gitleaks) checks green, and the owner's approval. Never weaken a check, a test or
+   `.github/rulesets/` to get a PR through.
 
 Definition of done: tests pass, reviewer has no blocking findings, docs updated if behaviour changed.

@@ -15,7 +15,7 @@
     "dev": "concurrently -k -n api,web \"npm run dev --workspace api --if-present\" \"npm run dev --workspace web --if-present\"",
     "test": "npm run test --workspaces --if-present --",
     "test:e2e": "npm run test:e2e -w web --",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
